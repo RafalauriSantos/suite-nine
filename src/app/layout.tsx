@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hospeda",
+  title: "Suite Nine",
   description: "Reservas e pagamentos para hotéis",
 };
 

@@ -1,4 +1,4 @@
-# Hospeda
+# Suite Nine
 
 Reservas e pagamentos para hotéis (vários hotéis no mesmo sistema). Next.js, TypeScript e Neon (Postgres).
 
