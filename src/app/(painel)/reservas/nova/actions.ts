@@ -7,7 +7,7 @@ import { hoje } from "@/lib/hoje";
 import { validarReserva } from "@/lib/reserva";
 import { exigirFuncionario } from "@/lib/sessao";
 
-export type Resultado = { erro?: string; ok?: string } | undefined;
+export type Resultado = { erro?: string; ok?: string; id?: number } | undefined;
 
 export async function reservar(_anterior: Resultado, dados: FormData): Promise<Resultado> {
   const funcionario = await exigirFuncionario();
@@ -43,12 +43,13 @@ export async function reservar(_anterior: Resultado, dados: FormData): Promise<R
              case when ${pago}::boolean then q.diaria_centavos * ${noites}::int end
       from quartos q, cliente
       where q.id = ${quartoId} and q.hotel_id = ${hotel_id}
-      returning diaria_centavos,
+      returning id, diaria_centavos,
                 (select numero from quartos where id = quarto_id) as numero,
                 to_char(criado_em at time zone 'America/Sao_Paulo', 'DD/MM às HH24:MI') as quando`;
     if (!criada) return { erro: "Quarto não encontrado." };
     revalidatePath("/", "layout");
     return {
+      id: criada.id,
       ok: `Reserva do quarto ${criada.numero} salva para ${nome}: R$ ${paraReais(criada.diaria_centavos * noites)}, ${pago ? "pago" : "pagamento pendente"}. Atendido por ${funcionario.nome} em ${criada.quando}.`,
     };
   } catch (erro) {
