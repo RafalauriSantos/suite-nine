@@ -1,0 +1,26 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const itens = [
+  ["/", "Quartos", "M3 18v-8m0 5h18v3m0-3v-2a3 3 0 0 0-3-3h-7v5M8 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0"],
+  ["/quartos/cadastro", "Cadastro de quartos", "M4 7h16M4 12h16M4 17h10"],
+];
+
+export function Menu() {
+  const atual = usePathname();
+  return itens.map(([href, nome, icone]) => (
+    <Link
+      key={href}
+      href={href}
+      aria-current={atual === href ? "page" : undefined}
+      className="flex items-center gap-3 rounded-xl px-3.5 py-3 font-medium text-[#44534f] aria-[current]:bg-[#e2f3f0] aria-[current]:font-bold aria-[current]:text-[#0b5d56]"
+    >
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d={icone} />
+      </svg>
+      {nome}
+    </Link>
+  ));
+}
