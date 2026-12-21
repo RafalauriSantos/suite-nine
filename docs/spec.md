@@ -17,7 +17,11 @@ Fora do MVP: relatório de faturamento, calendário de ocupação.
 O mesmo sistema atende vários hotéis. Cada funcionário, cliente, quarto e reserva pertence a um hotel (tabela `hoteis`, coluna `hotel_id`), e o banco impede reserva que misture hotéis. Toda consulta do app filtra pelo hotel do funcionário logado.
 
 ## Stack
-Next.js (App Router) com TypeScript, Vercel, Neon (Postgres). Login: Neon Auth ou biblioteca, a decidir.
+Next.js (App Router) com TypeScript, Vercel, Neon (Postgres). Login próprio (ver abaixo).
+
+## Login
+Usuário e senha (hash scrypt), sessão de 12 horas no banco, trava de 15 minutos após 5 erros. O app conecta como `app_suite`, sem permissão de cadastrar usuários.
+Ao publicar: limitar tentativas em `/login` por IP no Vercel Firewall.
 
 ## Telas
 https://claude.ai/artifact/LRbjAEYW1CWLzzjqq9mDDX
