@@ -55,6 +55,11 @@ export function Grade({ quartos }: { quartos: Quarto[] }) {
                 {q.hospede} · sai {q.saida} · {q.pago ? "Pago" : "Pendente"}
               </p>
             )}
+            {q.situacao === "Livre" && (
+              <Link href={`/reservas/nova?quarto=${q.id}`} className="flex min-h-11 items-center justify-center rounded-xl border border-[#0f766e] font-semibold text-[#0f766e]">
+                Reservar
+              </Link>
+            )}
             {q.situacao === "Limpeza" && (
               <form action={marcarLivre}>
                 <input type="hidden" name="id" value={q.id} />
