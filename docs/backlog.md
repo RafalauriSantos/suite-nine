@@ -21,7 +21,7 @@ Atualizado em 21/12/2026. Escopo e regras em `spec.md`.
 
 ## A fazer (MVP)
 - [x] Publicar na Vercel (https://suite-nine-three.vercel.app, região São Paulo)
-- [ ] Limitar tentativas de login por IP no Vercel Firewall
+- [x] Limitar tentativas de login: 10 por minuto por IP (Vercel Firewall)
 - [ ] Apagar os dados de teste
 - [ ] Cadastrar o hotel, os funcionários e os 25 quartos com os valores reais
 - [ ] Juntar as branches na `main`
