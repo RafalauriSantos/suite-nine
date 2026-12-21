@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { FORMAS } from "@/lib/reserva";
 import { operar } from "./actions";
@@ -47,6 +48,11 @@ export function Acoes({ id, pendente, situacao, podeEntrar }: Props) {
               Cancelar reserva
             </button>
           </>
+        )}
+        {aguardando && (
+          <Link href={`/reservas/${id}/editar`} className={`${vazado} flex items-center`}>
+            Editar
+          </Link>
         )}
         {hospedado && (
           <button name="acao" value="checkout" disabled={enviando || pendente} className={cheio}>

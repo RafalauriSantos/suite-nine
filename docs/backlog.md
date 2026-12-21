@@ -15,10 +15,11 @@ Atualizado em 21/12/2026. Escopo e regras em `spec.md`.
 - [x] Detalhe da reserva: check-in, check-out, pagamento e cancelamento
 - [x] Devolução na saída antecipada e no cancelamento
 - [x] Histórico com busca por cliente e data
+- [x] Editar reserva (antes do check-in; reserva paga não muda de valor)
+- [x] Página de apresentação para o dono do hotel
+- [x] README do projeto
 
 ## A fazer (MVP)
-- [ ] Editar reserva
-- [ ] Página de apresentação para o dono do hotel
 - [ ] Publicar na Vercel (variáveis de ambiente, região São Paulo)
 - [ ] Limitar tentativas de login por IP no Vercel Firewall
 - [ ] Apagar os dados de teste
@@ -29,6 +30,7 @@ Atualizado em 21/12/2026. Escopo e regras em `spec.md`.
 - [ ] Cliente que sai depois da data: cobra as noites a mais? (hoje não cobra)
 - [ ] Reserva paga e cancelada: devolve tudo? (hoje a tela manda devolver tudo)
 - [ ] Confirmar a devolução na saída antecipada
+- [ ] Reserva já paga: permitir mudar o valor cobrando ou devolvendo a diferença? (hoje não)
 - [ ] Check-in antes da data da reserva: permitir? (hoje não permite)
 
 ## Sugestões, ainda não combinadas

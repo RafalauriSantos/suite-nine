@@ -3,8 +3,23 @@ import { sql } from "./db";
 import type { Andamento } from "./reserva";
 import { exigirFuncionario } from "./sessao";
 
+export type QuartoReservavel = { id: number; numero: number; diaria_centavos: number; ocupado: [string, string][] };
+
+/** Quartos do hotel com os períodos já tomados. `ignorar` tira da conta a reserva que está sendo editada. */
+export async function quartosReservaveis(hotelId: number, ignorar = 0) {
+  return (await sql`
+    select q.id, q.numero, q.diaria_centavos,
+           coalesce(json_agg(json_build_array(r.entrada, r.saida)) filter (where r.id is not null), '[]') as ocupado
+    from quartos q
+    left join reservas r on r.quarto_id = q.id and r.id <> ${ignorar} and r.cancelada_em is null and r.checkout_em is null
+    where q.hotel_id = ${hotelId}
+    group by q.id
+    order by q.numero`) as QuartoReservavel[];
+}
+
 export type Reserva = Andamento & {
   id: number;
+  quarto_id: number;
   quarto: number;
   cliente: string;
   telefone: string;
@@ -18,7 +33,7 @@ export async function buscarReservas(id: number | null = null) {
   const { hotel_id } = await exigirFuncionario();
   // shortcut: as 300 mais recentes; paginar e buscar no banco quando o histórico passar disso
   return (await sql`
-    select r.id, q.numero as quarto, c.nome as cliente, c.telefone, f.nome as atendente,
+    select r.id, r.quarto_id, q.numero as quarto, c.nome as cliente, c.telefone, f.nome as atendente,
            r.entrada::text, r.saida::text, r.diaria_centavos, r.forma_pagamento, r.valor_pago_centavos,
            r.checkin_em, r.checkout_em, r.cancelada_em,
            to_char(r.criado_em at time zone 'America/Sao_Paulo', 'DD/MM/YYYY às HH24:MI') as quando

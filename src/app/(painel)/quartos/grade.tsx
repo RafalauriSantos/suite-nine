@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { paraReais } from "@/lib/dinheiro";
 import type { Quarto } from "@/lib/quartos";
-import { marcarLivre } from "./actions";
+import { marcarLivre } from "../actions";
 
 const cores = {
   Livre: "bg-[#d9eee3] text-[#14503c]",
