@@ -20,11 +20,12 @@ Atualizado em 21/12/2026. Escopo e regras em `spec.md`.
 - [x] README do projeto
 
 ## A fazer (MVP)
-- [ ] Publicar na Vercel (variáveis de ambiente, região São Paulo)
+- [x] Publicar na Vercel (https://suite-nine-three.vercel.app, região São Paulo)
 - [ ] Limitar tentativas de login por IP no Vercel Firewall
 - [ ] Apagar os dados de teste
 - [ ] Cadastrar o hotel, os funcionários e os 25 quartos com os valores reais
 - [ ] Juntar as branches na `main`
+- [ ] Passar a Vercel para um plano pago antes do uso real (o Hobby não permite uso comercial)
 
 ## A decidir com o dono do hotel
 - [ ] Cliente que sai depois da data: cobra as noites a mais? (hoje não cobra)

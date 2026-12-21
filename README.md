@@ -2,7 +2,7 @@
 
 Reservas e pagamentos para hotéis. Substitui a anotação em papel da recepção e atende vários hotéis no mesmo sistema.
 
-**Situação:** MVP inicial em desenvolvimento, ainda não publicado. O que está pronto e o que falta: [docs/backlog.md](docs/backlog.md).
+**Situação:** MVP inicial em desenvolvimento, publicado para testes em https://suite-nine-three.vercel.app. O que está pronto e o que falta: [docs/backlog.md](docs/backlog.md).
 
 ## O que faz
 
