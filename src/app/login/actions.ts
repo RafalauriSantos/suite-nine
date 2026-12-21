@@ -27,7 +27,7 @@ export async function entrar(_anterior: string | undefined, dados: FormData) {
 
   await sql`update funcionarios set tentativas = 0, bloqueado_ate = null where id = ${conta.id}`;
   await criarSessao(conta.id);
-  redirect("/");
+  redirect("/quartos");
 }
 
 export async function sair() {

@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { paraReais } from "@/lib/dinheiro";
+import type { QuartoReservavel } from "@/lib/reservas";
 import { contarNoites, FORMAS } from "@/lib/reserva";
-import { reservar } from "./actions";
-
-export type QuartoReservavel = { id: number; numero: number; diaria_centavos: number; ocupado: [string, string][] };
+import { editar, reservar } from "./actions";
 
 const campo = "min-h-12 w-full min-w-0 rounded-xl border border-[#76898a] bg-white px-3 font-normal";
 const rotulo = "flex flex-col gap-1.5 font-medium";
@@ -17,13 +16,25 @@ const diaSeguinte = (data: string) => {
   return d.toISOString().slice(0, 10);
 };
 
-type Props = { quartos: QuartoReservavel[]; atendente: string; hoje: string; inicial: string };
+export type ReservaEditada = {
+  id: number;
+  nome: string;
+  telefone: string;
+  quarto: string;
+  entrada: string;
+  saida: string;
+  forma: string;
+  pago: boolean;
+};
 
-export function Formulario({ quartos, atendente, hoje, inicial }: Props) {
-  const [resultado, enviar, enviando] = useActionState(reservar, undefined);
-  const [entrada, setEntrada] = useState(hoje);
-  const [saida, setSaida] = useState(diaSeguinte(hoje));
-  const [escolhido, setEscolhido] = useState(inicial);
+type Props = { quartos: QuartoReservavel[]; atendente: string; hoje: string; inicial: string; edicao?: ReservaEditada };
+
+export function Formulario({ quartos, atendente, hoje, inicial, edicao }: Props) {
+  const [resultado, enviar, enviando] = useActionState(edicao ? editar : reservar, undefined);
+  const [entrada, setEntrada] = useState(edicao?.entrada ?? hoje);
+  const [saida, setSaida] = useState(edicao?.saida ?? diaSeguinte(hoje));
+  const [escolhido, setEscolhido] = useState(edicao?.quarto ?? inicial);
+  const minimo = edicao && edicao.entrada < hoje ? edicao.entrada : hoje;
 
   // limpa o cliente depois de salvar, para um segundo clique não criar outra reserva em outro quarto
   const formulario = useRef<HTMLFormElement>(null);
@@ -49,22 +60,23 @@ export function Formulario({ quartos, atendente, hoje, inicial }: Props) {
       }}
       className="flex max-w-2xl flex-col gap-5 rounded-2xl border border-[#e5ebea] bg-white p-7"
     >
+      {edicao && <input type="hidden" name="id" value={edicao.id} />}
       <label className={rotulo}>
         Nome do cliente
-        <input name="nome" required maxLength={100} className={campo} />
+        <input name="nome" defaultValue={edicao?.nome} required maxLength={100} className={campo} />
       </label>
       <label className={rotulo}>
         Telefone
-        <input name="telefone" type="tel" required maxLength={20} className={campo} />
+        <input name="telefone" type="tel" defaultValue={edicao?.telefone} required maxLength={20} className={campo} />
       </label>
       <div className="flex flex-wrap gap-4">
         <label className={`${rotulo} flex-[1_1_200px]`}>
           Entrada
-          <input name="entrada" type="date" required min={hoje} value={entrada} onChange={(e) => setEntrada(e.target.value)} className={campo} />
+          <input name="entrada" type="date" required min={minimo} value={entrada} onChange={(e) => setEntrada(e.target.value)} className={campo} />
         </label>
         <label className={`${rotulo} flex-[1_1_200px]`}>
           Saída
-          <input name="saida" type="date" required min={entrada || hoje} value={saida} onChange={(e) => setSaida(e.target.value)} className={campo} />
+          <input name="saida" type="date" required min={entrada || minimo} value={saida} onChange={(e) => setSaida(e.target.value)} className={campo} />
         </label>
       </div>
       <label className={rotulo}>
@@ -78,19 +90,24 @@ export function Formulario({ quartos, atendente, hoje, inicial }: Props) {
           ))}
         </select>
       </label>
+      {edicao?.pago && <input type="hidden" name="forma" value={edicao.forma} />}
       <fieldset className="flex flex-wrap gap-x-6">
         <legend className="pb-1 font-medium">Forma de pagamento</legend>
         {FORMAS.map(([valor, nome], i) => (
           <label key={valor} className="flex min-h-11 items-center gap-2">
-            <input type="radio" name="forma" value={valor} defaultChecked={i === 0} />
+            <input type="radio" name="forma" value={valor} defaultChecked={edicao ? valor === edicao.forma : i === 0} disabled={edicao?.pago} />
             {nome}
           </label>
         ))}
       </fieldset>
-      <label className="flex min-h-11 items-center gap-2.5 font-medium">
-        <input type="checkbox" name="pago" />
-        Cliente já pagou o valor total
-      </label>
+      {edicao ? (
+        <p className="text-[#4c5a55]">{edicao.pago ? "Reserva já paga: o total não pode mudar." : "Pagamento pendente: registre na tela da reserva."}</p>
+      ) : (
+        <label className="flex min-h-11 items-center gap-2.5 font-medium">
+          <input type="checkbox" name="pago" />
+          Cliente já pagou o valor total
+        </label>
+      )}
       {quarto && (
         <p className="flex items-baseline justify-between border-t border-[#e5ebea] pt-4">
           <span>Total ({noites} {noites === 1 ? "diária" : "diárias"})</span>
@@ -98,7 +115,7 @@ export function Formulario({ quartos, atendente, hoje, inicial }: Props) {
         </p>
       )}
       <p className="rounded-xl bg-[#eef5f4] p-3 text-sm">
-        Atendido por <strong>{atendente}</strong>. A data e a hora são gravadas ao salvar.
+        Atendido por <strong>{atendente}</strong>.{!edicao && " A data e a hora são gravadas ao salvar."}
       </p>
       {resultado && (
         <p role="status" className={resultado.erro ? "text-[#a12622]" : "font-semibold text-[#14503c]"}>
@@ -111,7 +128,7 @@ export function Formulario({ quartos, atendente, hoje, inicial }: Props) {
         </p>
       )}
       <button disabled={enviando || !quarto} className="min-h-[52px] cursor-pointer rounded-xl bg-[#0f766e] font-bold text-white disabled:opacity-60">
-        {enviando ? "Salvando…" : "Salvar reserva"}
+        {enviando ? "Salvando…" : edicao ? "Salvar alterações" : "Salvar reserva"}
       </button>
     </form>
   );
