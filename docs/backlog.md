@@ -18,12 +18,14 @@ Atualizado em 21/12/2026. Escopo e regras em `spec.md`.
 - [x] Editar reserva (antes do check-in; reserva paga não muda de valor)
 - [x] Página de apresentação para o dono do hotel
 - [x] README do projeto
+- [x] Tela de funcionários: cadastrar e retirar acesso
 
 ## A fazer (MVP)
 - [x] Publicar na Vercel (https://suite-nine-three.vercel.app, região São Paulo)
 - [x] Limitar tentativas de login: 10 por minuto por IP (Vercel Firewall)
 - [ ] Apagar os dados de teste
-- [ ] Cadastrar o hotel, os funcionários e os 25 quartos com os valores reais
+- [x] Cadastrar o Hotel Planalto
+- [ ] Criar o primeiro acesso do Hotel Planalto (funcionários e quartos são cadastrados pela tela, na apresentação)
 - [ ] Juntar as branches na `main`
 - [ ] Passar a Vercel para um plano pago antes do uso real (o Hobby não permite uso comercial)
 
@@ -39,5 +41,7 @@ Atualizado em 21/12/2026. Escopo e regras em `spec.md`.
 - [ ] Registrar `suitenine.com.br` e a marca no INPI
 
 ## Fora do MVP
+- Tipos de quarto (casal, família) e capacidade
+- Preços diferentes por dia da semana ou fim de semana
 - Relatório de faturamento
 - Calendário de ocupação

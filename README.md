@@ -6,7 +6,7 @@ Reservas e pagamentos para hotéis. Substitui a anotação em papel da recepçã
 
 ## O que faz
 
-- Login individual dos funcionários.
+- Login individual dos funcionários, cadastrados pela própria equipe.
 - Quartos: cadastro, valor da diária e situação (livre, ocupado, em limpeza).
 - Reservas: criar, editar, cancelar, check-in e check-out.
 - Pagamento integral em Pix, cartão ou dinheiro, com devolução na saída antecipada.
