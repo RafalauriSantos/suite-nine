@@ -32,3 +32,30 @@ export function validarReserva(campos: Campos, hoje: string) {
   if (!FORMAS.some(([valor]) => valor === forma)) return { erro: "Escolha a forma de pagamento." };
   return { nome, telefone, quartoId, entrada, saida, noites, forma, pago };
 }
+
+/** Datas em AAAA-MM-DD; os carimbos só importam por existirem ou não. */
+export type Andamento = {
+  entrada: string;
+  saida: string;
+  checkin_em: string | null;
+  checkout_em: string | null;
+  cancelada_em: string | null;
+  diaria_centavos: number;
+  valor_pago_centavos: number | null;
+};
+
+export function situacao(r: Andamento) {
+  if (r.cancelada_em) return "Cancelada";
+  if (r.checkout_em) return "Encerrada";
+  return r.checkin_em ? "Hospedado" : "Aguardando check-in";
+}
+
+export const noPeriodo = (r: Andamento, hoje: string) => r.entrada <= hoje && hoje < r.saida;
+
+/** Saída antecipada devolve as noites não usadas; reserva cancelada devolve tudo o que foi pago. */
+export function aDevolver(r: Andamento) {
+  const pago = r.valor_pago_centavos ?? 0;
+  if (r.cancelada_em) return pago;
+  if (!r.checkout_em) return 0;
+  return Math.max(0, pago - r.diaria_centavos * contarNoites(r.entrada, r.saida));
+}

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { sair } from "../login/actions";
 import { Marca } from "../marca";
 import { Menu } from "./menu";
@@ -9,7 +10,10 @@ export default function Painel({ children }: { children: React.ReactNode }) {
         <p className="px-2 pb-5">
           <Marca />
         </p>
-        <Menu />
+        {/* o menu lê o endereço, que só existe na hora do pedido nas páginas com id */}
+        <Suspense>
+          <Menu />
+        </Suspense>
         <form action={sair}>
           <button className="w-full cursor-pointer rounded-xl px-3.5 py-3 text-left font-medium text-[#44534f]">Sair</button>
         </form>

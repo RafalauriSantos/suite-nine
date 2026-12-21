@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { paraReais } from "@/lib/dinheiro";
 import { contarNoites, FORMAS } from "@/lib/reserva";
@@ -101,7 +102,12 @@ export function Formulario({ quartos, atendente, hoje, inicial }: Props) {
       </p>
       {resultado && (
         <p role="status" className={resultado.erro ? "text-[#a12622]" : "font-semibold text-[#14503c]"}>
-          {resultado.erro ?? resultado.ok}
+          {resultado.erro ?? resultado.ok}{" "}
+          {resultado.id && (
+            <Link href={`/reservas/${resultado.id}`} className="underline">
+              Abrir reserva
+            </Link>
+          )}
         </p>
       )}
       <button disabled={enviando || !quarto} className="min-h-[52px] cursor-pointer rounded-xl bg-[#0f766e] font-bold text-white disabled:opacity-60">
