@@ -27,7 +27,7 @@ Precisa de Node.js 24 ou mais novo e de um banco Postgres.
    ```bash
    npm install
    ```
-2. Crie o usuário `app_suite` no banco, com senha forte, e rode `db/schema.sql` e depois os arquivos `db/002` a `db/006`, em ordem.
+2. Crie o usuário `app_suite` no banco, com senha forte, e rode `db/schema.sql` e depois os arquivos `db/002` a `db/007`, em ordem.
 3. Copie `.env.example` para `.env.local` e preencha:
    - `DATABASE_URL`: conexão do usuário `app_suite`, usada pelo app.
    - `ADMIN_DATABASE_URL`: conexão de administrador, usada só para cadastrar funcionários.

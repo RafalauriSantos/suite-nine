@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { hoje } from "@/lib/hoje";
-import { quartosReservaveis } from "@/lib/reservas";
+import { horariosDoHotel, quartosReservaveis } from "@/lib/reservas";
 import { exigirFuncionario } from "@/lib/sessao";
 import { Formulario } from "./formulario";
 
@@ -17,7 +17,7 @@ export default function NovaReserva({ searchParams }: PageProps<"/reservas/nova"
 
 async function Conteudo({ searchParams }: Pick<PageProps<"/reservas/nova">, "searchParams">) {
   const { hotel_id, nome } = await exigirFuncionario();
-  const quartos = await quartosReservaveis(hotel_id);
+  const [quartos, horarios] = await Promise.all([quartosReservaveis(hotel_id), horariosDoHotel(hotel_id)]);
   const { quarto } = await searchParams;
-  return <Formulario quartos={quartos} atendente={nome} hoje={hoje()} inicial={String(quarto ?? "")} />;
+  return <Formulario quartos={quartos} horarios={horarios} atendente={nome} hoje={hoje()} inicial={String(quarto ?? "")} />;
 }

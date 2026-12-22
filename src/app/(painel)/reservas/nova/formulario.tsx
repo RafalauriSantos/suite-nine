@@ -25,11 +25,13 @@ export type ReservaEditada = {
   saida: string;
   forma: string;
   pago: boolean;
+  horaEntrada: string;
+  horaSaida: string;
 };
 
-type Props = { quartos: QuartoReservavel[]; atendente: string; hoje: string; inicial: string; edicao?: ReservaEditada };
+type Props = { quartos: QuartoReservavel[]; atendente: string; hoje: string; inicial: string; horarios: { entrada: string; saida: string }; edicao?: ReservaEditada };
 
-export function Formulario({ quartos, atendente, hoje, inicial, edicao }: Props) {
+export function Formulario({ quartos, atendente, hoje, inicial, horarios, edicao }: Props) {
   const [resultado, enviar, enviando] = useActionState(edicao ? editar : reservar, undefined);
   const [entrada, setEntrada] = useState(edicao?.entrada ?? hoje);
   const [saida, setSaida] = useState(edicao?.saida ?? diaSeguinte(hoje));
@@ -77,6 +79,16 @@ export function Formulario({ quartos, atendente, hoje, inicial, edicao }: Props)
         <label className={`${rotulo} flex-[1_1_200px]`}>
           Saída
           <input name="saida" type="date" required min={entrada || minimo} value={saida} onChange={(e) => setSaida(e.target.value)} className={campo} />
+        </label>
+      </div>
+      <div className="flex flex-wrap gap-4">
+        <label className={`${rotulo} flex-[1_1_200px]`}>
+          Entra a partir de
+          <input name="hora_entrada" type="time" required defaultValue={edicao?.horaEntrada ?? horarios.entrada} className={campo} />
+        </label>
+        <label className={`${rotulo} flex-[1_1_200px]`}>
+          Sai até
+          <input name="hora_saida" type="time" required defaultValue={edicao?.horaSaida ?? horarios.saida} className={campo} />
         </label>
       </div>
       <label className={rotulo}>

@@ -13,14 +13,16 @@ export function contarNoites(entrada: string, saida: string) {
   return (dia(saida) - dia(entrada)) / 86_400_000;
 }
 
-type Campos = { nome: string; telefone: string; quarto: string; entrada: string; saida: string; forma: string; pago: boolean };
+type Campos = { nome: string; telefone: string; quarto: string; entrada: string; saida: string; forma: string; pago: boolean; horaEntrada: string; horaSaida: string };
+
+export const horaValida = (texto: string) => /^([01]\d|2[0-3]):[0-5]\d$/.test(texto);
 
 export function validarReserva(campos: Campos, hoje: string) {
   const nome = campos.nome.trim().replace(/\s+/g, " ");
   // só dígitos, para o mesmo cliente não virar dois por causa de parênteses ou traço
   const telefone = campos.telefone.replace(/\D/g, "");
   const quartoId = Number(campos.quarto);
-  const { entrada, saida, forma, pago } = campos;
+  const { entrada, saida, forma, pago, horaEntrada, horaSaida } = campos;
   const noites = contarNoites(entrada, saida);
 
   if (!nome || nome.length > 100) return { erro: "Informe o nome do cliente." };
@@ -30,7 +32,8 @@ export function validarReserva(campos: Campos, hoje: string) {
   if (entrada < hoje) return { erro: "A entrada não pode ser antes de hoje." };
   if (noites > 365) return { erro: "A estadia máxima é de 365 diárias." };
   if (!FORMAS.some(([valor]) => valor === forma)) return { erro: "Escolha a forma de pagamento." };
-  return { nome, telefone, quartoId, entrada, saida, noites, forma, pago };
+  if (!horaValida(horaEntrada) || !horaValida(horaSaida)) return { erro: "Informe os horários de entrada e saída." };
+  return { nome, telefone, quartoId, entrada, saida, noites, forma, pago, horaEntrada, horaSaida };
 }
 
 /** Datas em AAAA-MM-DD; os carimbos só importam por existirem ou não. */

@@ -20,6 +20,8 @@ const lerCampos = (dados: FormData) => {
     saida: texto("saida"),
     forma: texto("forma"),
     pago: dados.has("pago"),
+    horaEntrada: texto("hora_entrada"),
+    horaSaida: texto("hora_saida"),
   };
 };
 
@@ -27,7 +29,7 @@ export async function reservar(_anterior: Resultado, dados: FormData): Promise<R
   const funcionario = await exigirFuncionario();
   const reserva = validarReserva(lerCampos(dados), hoje());
   if ("erro" in reserva) return reserva;
-  const { nome, telefone, quartoId, entrada, saida, noites, forma, pago } = reserva;
+  const { nome, telefone, quartoId, entrada, saida, noites, forma, pago, horaEntrada, horaSaida } = reserva;
   const { hotel_id, id: atendente } = funcionario;
 
   try {
@@ -39,10 +41,10 @@ export async function reservar(_anterior: Resultado, dados: FormData): Promise<R
         returning id
       )
       insert into reservas (hotel_id, quarto_id, cliente_id, atendido_por, entrada, saida, diaria_centavos,
-                            forma_pagamento, pago_em, valor_pago_centavos)
+                            forma_pagamento, pago_em, valor_pago_centavos, hora_entrada, hora_saida)
       select ${hotel_id}, q.id, cliente.id, ${atendente}, ${entrada}, ${saida}, q.diaria_centavos,
              ${forma}, case when ${pago}::boolean then now() end,
-             case when ${pago}::boolean then q.diaria_centavos * ${noites}::int end
+             case when ${pago}::boolean then q.diaria_centavos * ${noites}::int end, ${horaEntrada}, ${horaSaida}
       from quartos q, cliente
       where q.id = ${quartoId} and q.hotel_id = ${hotel_id}
       returning id, diaria_centavos,
@@ -73,7 +75,7 @@ export async function editar(_anterior: Resultado, dados: FormData): Promise<Res
   const minimo = atual.entrada < hoje() ? atual.entrada : hoje();
   const reserva = validarReserva(lerCampos(dados), minimo);
   if ("erro" in reserva) return reserva;
-  const { nome, telefone, quartoId, entrada, saida, noites, forma } = reserva;
+  const { nome, telefone, quartoId, entrada, saida, noites, forma, horaEntrada, horaSaida } = reserva;
 
   // reserva paga não muda de valor: não há cobrança de diferença nem devolução parcial aqui
   const [quarto] = await sql`
@@ -92,6 +94,7 @@ export async function editar(_anterior: Resultado, dados: FormData): Promise<Res
         returning id
       )
       update reservas set cliente_id = cliente.id, quarto_id = ${quartoId}, entrada = ${entrada}, saida = ${saida},
+             hora_entrada = ${horaEntrada}, hora_saida = ${horaSaida},
              diaria_centavos = ${quarto.diaria}, forma_pagamento = case when pago_em is null then ${forma} else forma_pagamento end
       from cliente
       where reservas.id = ${id} and reservas.hotel_id = ${hotel_id} and checkin_em is null and cancelada_em is null
