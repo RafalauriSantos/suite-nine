@@ -4,6 +4,7 @@ import { paraReais } from "@/lib/dinheiro";
 import { hoje } from "@/lib/hoje";
 import { aDevolver, contarNoites, FORMAS, noPeriodo, situacao } from "@/lib/reserva";
 import { buscarReservas } from "@/lib/reservas";
+import { Voltar } from "../../../voltar";
 import { Acoes } from "./acoes";
 
 const curta = (data: string) => data.split("-").reverse().join("/");
@@ -37,11 +38,24 @@ async function Conteudo({ params }: Pick<PageProps<"/reservas/[id]">, "params">)
 
   return (
     <>
-      <h1 className="text-3xl font-bold tracking-tight">Reserva · quarto {r.quarto}</h1>
-      <div className="flex max-w-2xl flex-col gap-5 rounded-2xl border border-[#e5ebea] bg-white p-7">
+      <div className="flex items-center gap-2">
+        <Voltar para="/reservas" />
+        <h1 className="text-xl font-bold tracking-tight md:text-3xl">
+          Reserva<span className="max-md:hidden"> · quarto {r.quarto}</span>
+        </h1>
+      </div>
+      <section className="rounded-3xl bg-[#0b2b28] p-5 text-white md:hidden">
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-4xl font-extrabold leading-none">{r.quarto}</span>
+          <span className="rounded-2xl bg-[#f2c265] px-3.5 py-1.5 text-sm font-bold text-[#0b2b28]">{situacao(r)}</span>
+        </div>
+        <p className="mt-3 text-xl font-bold">{r.cliente}</p>
+        <p className="text-[#a9cbc4]">{r.telefone}</p>
+      </section>
+      <div className="flex max-w-2xl flex-col gap-5 rounded-2xl border border-[#e5ebea] bg-white p-5 max-md:mb-56 md:p-7">
         <dl className="grid grid-cols-[130px_minmax(0,1fr)] gap-3.5">
           {linhas.map(([nome, valor]) => (
-            <div key={nome} className="contents">
+            <div key={nome} className={["Cliente", "Telefone", "Situação"].includes(nome) ? "contents max-md:hidden" : "contents"}>
               <dt className="text-[#4c5a55]">{nome}</dt>
               <dd className="font-medium">{valor}</dd>
             </div>

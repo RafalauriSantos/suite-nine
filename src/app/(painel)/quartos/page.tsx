@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { listarQuartos } from "@/lib/quartos";
+import { GradeCelular } from "./celular";
 import { Grade } from "./grade";
 
 export default function Quartos() {
@@ -12,9 +13,11 @@ export default function Quartos() {
 }
 
 async function Conteudo() {
-  const { hotel, quartos } = await listarQuartos();
+  const { hotel, nome, quartos } = await listarQuartos();
   return (
     <>
+      <GradeCelular quartos={quartos} hotel={hotel} nome={nome} />
+      <div className="hidden flex-col gap-6 md:flex">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-[#4c5a55]">{hotel}</p>
@@ -25,6 +28,7 @@ async function Conteudo() {
         </Link>
       </header>
       <Grade quartos={quartos} />
+      </div>
     </>
   );
 }

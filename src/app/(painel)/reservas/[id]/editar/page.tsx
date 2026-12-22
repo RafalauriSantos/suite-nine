@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
+import { Voltar } from "../../../../voltar";
 import { hoje } from "@/lib/hoje";
 import { situacao } from "@/lib/reserva";
 import { buscarReservas, horariosDoHotel, quartosReservaveis } from "@/lib/reservas";
@@ -9,7 +10,10 @@ import { Formulario } from "../../nova/formulario";
 export default function Editar({ params }: PageProps<"/reservas/[id]/editar">) {
   return (
     <>
-      <h1 className="text-3xl font-bold tracking-tight">Editar reserva</h1>
+      <div className="flex items-center gap-2">
+        <Voltar para="/reservas" />
+        <h1 className="text-xl font-bold tracking-tight md:text-3xl">Editar reserva</h1>
+      </div>
       <Suspense fallback={<p>Carregando…</p>}>
         <Conteudo params={params} />
       </Suspense>

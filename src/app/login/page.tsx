@@ -7,7 +7,7 @@ import { Ilustracao } from "./ilustracao";
 export default function Login({ searchParams }: PageProps<"/login">) {
   return (
     <div className="flex flex-1 flex-wrap">
-      <section className="flex flex-[1_1_520px] flex-col justify-between gap-4 bg-[#0b2b28] p-6 text-white md:gap-8 md:p-12">
+      <section className="flex flex-[1_1_520px] flex-col justify-between gap-4 bg-[#0b2b28] p-6 text-white max-md:items-center max-md:pb-12 max-md:text-center md:gap-8 md:p-12">
         <p>
           <Marca />
         </p>
@@ -17,7 +17,7 @@ export default function Login({ searchParams }: PageProps<"/login">) {
           <p className="text-lg text-[#b9d6d0]">Quartos, reservas e pagamentos em um só lugar.</p>
         </div>
       </section>
-      <main className="flex flex-[1_1_440px] items-center justify-center px-6 py-12">
+      <main className="flex flex-[1_1_440px] items-center justify-center px-6 py-12 max-md:relative max-md:-mt-7 max-md:rounded-t-[28px] max-md:bg-white max-md:pt-7">
         <div className="flex w-full max-w-sm flex-col gap-5">
           <div>
             <h1 className="mb-2 text-3xl font-bold tracking-tight">Bem-vindo de volta</h1>
