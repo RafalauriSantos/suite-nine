@@ -36,3 +36,19 @@ export async function mudarAcesso(dados: FormData) {
   if (!ativo) await sql`delete from sessoes where funcionario_id in (select id from funcionarios where id = ${id} and hotel_id = ${hotel_id})`;
   revalidatePath("/funcionarios");
 }
+
+export async function redefinirSenha(_anterior: Resultado, dados: FormData): Promise<Resultado> {
+  const { hotel_id, id: eu } = await exigirSuperAdmin();
+  const id = Number(dados.get("id")) || 0;
+  const senha = String(dados.get("senha") ?? "");
+  if (senha.length < 8 || senha.length > 200) return { erro: "A senha precisa ter pelo menos 8 caracteres." };
+
+  // também destrava quem errou a senha muitas vezes
+  const [alterado] = await sql`
+    update funcionarios set senha_hash = ${await gerarHash(senha)}, tentativas = 0, bloqueado_ate = null
+    where id = ${id} and hotel_id = ${hotel_id} returning nome`;
+  if (!alterado) return { erro: "Funcionário não encontrado." };
+  // quem estava conectado com a senha antiga sai; a própria sessão continua
+  if (id !== eu) await sql`delete from sessoes where funcionario_id = ${id}`;
+  return { ok: `Senha de ${alterado.nome} atualizada.` };
+}

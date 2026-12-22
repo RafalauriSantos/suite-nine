@@ -4,6 +4,7 @@ import { sql } from "@/lib/db";
 import { exigirSuperAdmin } from "@/lib/sessao";
 import { mudarAcesso } from "./actions";
 import { NovoFuncionario } from "./formulario";
+import { NovaSenha } from "./nova-senha";
 
 export default function Funcionarios() {
   return (
@@ -59,6 +60,7 @@ async function Equipe() {
               </button>
             </form>
           )}
+          <NovaSenha id={f.id} nome={f.nome} />
         </li>
       ))}
     </ul>
