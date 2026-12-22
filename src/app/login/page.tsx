@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { Marca } from "../marca";
 import { Formulario } from "./formulario";
@@ -25,6 +26,12 @@ export default function Login({ searchParams }: PageProps<"/login">) {
           <Suspense fallback={<Formulario />}>
             <ComHotel searchParams={searchParams} />
           </Suspense>
+          <p>
+            Hotel novo?{" "}
+            <Link href="/cadastro" className="font-semibold text-[#0f766e] underline">
+              Criar cadastro
+            </Link>
+          </p>
         </div>
       </main>
     </div>

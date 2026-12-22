@@ -18,9 +18,14 @@ export default function Apresentacao() {
         <div className="mx-auto flex max-w-6xl flex-col gap-12">
           <header className="flex flex-wrap items-center justify-between gap-4">
             <Marca />
-            <Link href="/login" className="rounded-xl border border-[#7fb5ac] px-5 py-3 font-semibold">
-              Entrar
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/login" className="rounded-xl border border-[#7fb5ac] px-5 py-3 font-semibold">
+                Entrar
+              </Link>
+              <Link href="/cadastro" className="rounded-xl bg-white px-5 py-3 font-semibold text-[#0b2b28]">
+                Cadastrar hotel
+              </Link>
+            </div>
           </header>
           <div className="flex flex-wrap items-center gap-12">
             <div className="flex flex-[1_1_420px] flex-col items-start gap-6">
