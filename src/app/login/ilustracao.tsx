@@ -1,6 +1,6 @@
 export function Ilustracao() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 480 300" className="w-full max-w-lg self-center">
+    <svg aria-hidden="true" viewBox="0 0 480 300" className="hidden w-full max-w-lg self-center md:block">
       <circle cx="385" cy="66" r="34" fill="#f2c265" />
       <rect x="0" y="270" width="480" height="4" rx="2" fill="#2c5e57" />
       <rect x="120" y="60" width="200" height="210" rx="10" fill="#12453f" />

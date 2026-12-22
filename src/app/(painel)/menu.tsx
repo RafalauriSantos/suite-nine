@@ -19,7 +19,7 @@ export function Menu({ superAdmin }: { superAdmin: boolean }) {
       key={href}
       href={href}
       aria-current={atual === href ? "page" : undefined}
-      className="flex items-center gap-3 rounded-xl px-3.5 py-3 font-medium text-[#44534f] aria-[current]:bg-[#e2f3f0] aria-[current]:font-bold aria-[current]:text-[#0b5d56]"
+      className="flex shrink-0 items-center gap-3 whitespace-nowrap rounded-xl px-3.5 py-3 font-medium text-[#44534f] aria-[current]:bg-[#e2f3f0] aria-[current]:font-bold aria-[current]:text-[#0b5d56]"
     >
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d={icone} />

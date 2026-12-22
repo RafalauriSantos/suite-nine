@@ -11,20 +11,23 @@ async function MenuDoFuncionario() {
 
 export default function Painel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-1 flex-wrap">
-      <nav className="flex flex-[1_0_248px] flex-col gap-1.5 border-r border-[#e5ebea] bg-white px-4 py-6">
-        <p className="px-2 pb-5">
+    <div className="flex flex-1 flex-col md:flex-row">
+      {/* no celular o menu vira uma faixa no topo, que rola para o lado */}
+      <nav className="flex flex-col gap-2 border-b border-[#e5ebea] bg-white px-4 py-3 md:w-62 md:shrink-0 md:border-b-0 md:border-r md:py-6">
+        <p className="px-2 md:pb-4">
           <Marca />
         </p>
-        {/* o menu depende do endereço e de quem está logado, que só existem na hora do pedido */}
-        <Suspense>
-          <MenuDoFuncionario />
-        </Suspense>
-        <form action={sair}>
-          <button className="w-full cursor-pointer rounded-xl px-3.5 py-3 text-left font-medium text-[#44534f]">Sair</button>
-        </form>
+        <div className="flex gap-1.5 overflow-x-auto md:flex-col">
+          {/* o menu depende do endereço e de quem está logado, que só existem na hora do pedido */}
+          <Suspense>
+            <MenuDoFuncionario />
+          </Suspense>
+          <form action={sair} className="shrink-0">
+            <button className="min-h-11 w-full cursor-pointer whitespace-nowrap rounded-xl px-3.5 py-3 text-left font-medium text-[#44534f]">Sair</button>
+          </form>
+        </div>
       </nav>
-      <main className="flex min-w-0 flex-[999_1_560px] flex-col gap-6 p-8">{children}</main>
+      <main className="flex min-w-0 flex-1 flex-col gap-6 p-4 md:p-8">{children}</main>
     </div>
   );
 }
