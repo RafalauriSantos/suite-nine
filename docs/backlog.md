@@ -18,7 +18,8 @@ Atualizado em 21/12/2026. Escopo e regras em `spec.md`.
 - [x] Editar reserva (antes do check-in; reserva paga não muda de valor)
 - [x] Página de apresentação para o dono do hotel
 - [x] README do projeto
-- [x] Tela de funcionários: cadastrar e retirar acesso
+- [x] Tela de funcionários: cadastrar e retirar acesso, só para super admin
+- [x] Login com hotel, nome e senha, e link de acesso para os funcionários
 
 ## A fazer (MVP)
 - [x] Publicar na Vercel (https://suite-nine-three.vercel.app, região São Paulo)

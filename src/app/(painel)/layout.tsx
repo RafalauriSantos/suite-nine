@@ -1,7 +1,13 @@
 import { Suspense } from "react";
+import { exigirFuncionario } from "@/lib/sessao";
 import { sair } from "../login/actions";
 import { Marca } from "../marca";
 import { Menu } from "./menu";
+
+async function MenuDoFuncionario() {
+  const { super_admin } = await exigirFuncionario();
+  return <Menu superAdmin={super_admin} />;
+}
 
 export default function Painel({ children }: { children: React.ReactNode }) {
   return (
@@ -10,9 +16,9 @@ export default function Painel({ children }: { children: React.ReactNode }) {
         <p className="px-2 pb-5">
           <Marca />
         </p>
-        {/* o menu lê o endereço, que só existe na hora do pedido nas páginas com id */}
+        {/* o menu depende do endereço e de quem está logado, que só existem na hora do pedido */}
         <Suspense>
-          <Menu />
+          <MenuDoFuncionario />
         </Suspense>
         <form action={sair}>
           <button className="w-full cursor-pointer rounded-xl px-3.5 py-3 text-left font-medium text-[#44534f]">Sair</button>

@@ -12,11 +12,7 @@ export function NovoFuncionario() {
     <form action={enviar} className="flex max-w-4xl flex-wrap items-end gap-4 rounded-2xl border border-[#e5ebea] bg-white p-6">
       <label className={rotulo}>
         Nome
-        <input name="nome" required maxLength={100} className={campo} />
-      </label>
-      <label className={rotulo}>
-        Usuário
-        <input name="usuario" required minLength={3} maxLength={60} autoCapitalize="none" autoComplete="off" className={campo} />
+        <input name="nome" required minLength={3} maxLength={60} autoComplete="off" className={campo} />
       </label>
       <label className={rotulo}>
         Senha (mínimo 8)

@@ -1,8 +1,9 @@
+import { Suspense } from "react";
 import { Marca } from "../marca";
 import { Formulario } from "./formulario";
 import { Ilustracao } from "./ilustracao";
 
-export default function Login() {
+export default function Login({ searchParams }: PageProps<"/login">) {
   return (
     <div className="flex flex-1 flex-wrap">
       <section className="flex flex-[1_1_520px] flex-col justify-between gap-8 bg-[#0b2b28] p-12 text-white">
@@ -19,11 +20,19 @@ export default function Login() {
         <div className="flex w-full max-w-sm flex-col gap-5">
           <div>
             <h1 className="mb-2 text-3xl font-bold tracking-tight">Bem-vindo de volta</h1>
-            <p className="text-[#4c5a55]">Entre com seu usuário de funcionário.</p>
+            <p className="text-[#4c5a55]">Entre com o hotel, o seu nome e a sua senha.</p>
           </div>
-          <Formulario />
+          <Suspense fallback={<Formulario />}>
+            <ComHotel searchParams={searchParams} />
+          </Suspense>
         </div>
       </main>
     </div>
   );
+}
+
+// o link enviado aos funcionários já traz o hotel preenchido
+async function ComHotel({ searchParams }: Pick<PageProps<"/login">, "searchParams">) {
+  const { hotel } = await searchParams;
+  return <Formulario hotel={typeof hotel === "string" ? hotel.slice(0, 100) : ""} />;
 }

@@ -3,7 +3,7 @@
 Substitui a anotação em papel de reservas e pagamentos.
 
 ## Escopo
-- Login de funcionários, todos com o mesmo acesso.
+- Login de funcionários com o mesmo acesso, menos cadastrar e retirar funcionários: só o super admin (quem implanta o sistema e o dono do hotel).
 - Quartos: cadastro, valor da diária editável, situação livre, ocupado ou em limpeza.
 - O hotel tem 25 quartos, numerados de 1 a 25.
 - Reservas: cliente, datas, check-in, check-out, edição e cancelamento.
@@ -20,7 +20,7 @@ O mesmo sistema atende vários hotéis. Cada funcionário, cliente, quarto e res
 Next.js (App Router) com TypeScript, Vercel, Neon (Postgres). Login próprio (ver abaixo).
 
 ## Login
-Usuário e senha (hash scrypt), sessão de 12 horas no banco, trava de 15 minutos após 5 erros. O app conecta como `app_suite`, sem permissão de cadastrar usuários.
+Hotel, nome e senha (hash scrypt; o nome é único dentro do hotel, sem diferenciar acento ou maiúscula), sessão de 12 horas no banco, trava de 15 minutos após 5 erros. O app conecta como `app_suite`, sem permissão de cadastrar usuários.
 Ao publicar: limitar tentativas em `/login` por IP no Vercel Firewall.
 
 ## Telas

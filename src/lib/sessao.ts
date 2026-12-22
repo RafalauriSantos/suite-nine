@@ -29,14 +29,21 @@ export async function criarSessao(funcionarioId: number) {
 export async function exigirFuncionario() {
   const token = (await cookies()).get(COOKIE)?.value;
   const [funcionario] = token
-    ? await sql`select f.id, f.nome, f.hotel_id, h.nome as hotel
+    ? await sql`select f.id, f.nome, f.hotel_id, f.super_admin, h.nome as hotel
                 from sessoes s
                 join funcionarios f on f.id = s.funcionario_id
                 join hoteis h on h.id = f.hotel_id
                 where s.token_hash = ${hashDo(token)} and s.expira_em > now() and f.ativo`
     : [];
   if (!funcionario) redirect("/login");
-  return funcionario as { id: number; nome: string; hotel_id: number; hotel: string };
+  return funcionario as { id: number; nome: string; hotel_id: number; hotel: string; super_admin: boolean };
+}
+
+/** Telas e ações que só o super admin usa. Quem não for volta para os quartos. */
+export async function exigirSuperAdmin() {
+  const funcionario = await exigirFuncionario();
+  if (!funcionario.super_admin) redirect("/quartos");
+  return funcionario;
 }
 
 export async function encerrarSessao() {

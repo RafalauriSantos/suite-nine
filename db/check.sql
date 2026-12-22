@@ -4,8 +4,8 @@ do $$
 declare
   h int; h2 int; f int; c int; q int; r int;
 begin
-  insert into hoteis (nome) values ('t') returning id into h;
-  insert into hoteis (nome) values ('t2') returning id into h2;
+  insert into hoteis (nome, chave) values ('t', 't_check') returning id into h;
+  insert into hoteis (nome, chave) values ('t2', 't2_check') returning id into h2;
   insert into funcionarios (nome, usuario, senha_hash, hotel_id) values ('t', 't_check', 'x', h) returning id into f;
   insert into clientes (nome, telefone, hotel_id) values ('t', '0', h) returning id into c;
   insert into quartos (numero, diaria_centavos, hotel_id) values (9999, 100, h) returning id into q;
