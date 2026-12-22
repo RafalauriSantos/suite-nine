@@ -53,7 +53,7 @@ export function Grade({ quartos }: { quartos: Quarto[] }) {
             {q.situacao === "Ocupado" && (
               <>
                 <p className="text-sm">
-                  {q.hospede} · sai {q.saida} · {q.pago ? "Pago" : "Pendente"}
+                  {q.hospede} · sai {q.saida} até {q.hora_saida} · {q.pago ? "Pago" : "Pendente"}
                 </p>
                 <Link href={`/reservas/${q.reserva_id}`} className="flex min-h-11 items-center justify-center rounded-xl border border-[#0f766e] font-semibold text-[#0f766e]">
                   Ver reserva

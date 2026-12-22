@@ -21,6 +21,8 @@ Atualizado em 21/12/2026. Escopo e regras em `spec.md`.
 - [x] Tela de funcionários: cadastrar e retirar acesso, só para super admin
 - [x] Login com hotel, nome e senha, e link de acesso para os funcionários
 - [x] Cadastro de hotel novo pela tela, com o primeiro super admin
+- [x] Botão de mostrar a senha
+- [x] Horários de entrada e saída (padrão do hotel e por reserva)
 
 ## A fazer (MVP)
 - [x] Publicar na Vercel (https://suite-nine-three.vercel.app, região São Paulo)

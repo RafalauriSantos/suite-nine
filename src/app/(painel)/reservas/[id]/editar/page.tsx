@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { hoje } from "@/lib/hoje";
 import { situacao } from "@/lib/reserva";
-import { buscarReservas, quartosReservaveis } from "@/lib/reservas";
+import { buscarReservas, horariosDoHotel, quartosReservaveis } from "@/lib/reservas";
 import { exigirFuncionario } from "@/lib/sessao";
 import { Formulario } from "../../nova/formulario";
 
@@ -27,6 +27,7 @@ async function Conteudo({ params }: Pick<PageProps<"/reservas/[id]/editar">, "pa
   return (
     <Formulario
       quartos={await quartosReservaveis(hotel_id, id)}
+      horarios={await horariosDoHotel(hotel_id)}
       atendente={r.atendente}
       hoje={hoje()}
       inicial=""
@@ -39,6 +40,8 @@ async function Conteudo({ params }: Pick<PageProps<"/reservas/[id]/editar">, "pa
         saida: r.saida,
         forma: r.forma_pagamento ?? "pix",
         pago: Boolean(r.valor_pago_centavos),
+        horaEntrada: r.hora_entrada,
+        horaSaida: r.hora_saida,
       }}
     />
   );

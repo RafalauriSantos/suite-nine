@@ -26,7 +26,15 @@ export type Reserva = Andamento & {
   forma_pagamento: string | null;
   atendente: string;
   quando: string;
+  hora_entrada: string;
+  hora_saida: string;
 };
+
+/** Horário padrão do hotel, no formato HH:MM. */
+export async function horariosDoHotel(hotelId: number) {
+  const [h] = await sql`select to_char(hora_entrada, 'HH24:MI') as entrada, to_char(hora_saida, 'HH24:MI') as saida from hoteis where id = ${hotelId}`;
+  return h as { entrada: string; saida: string };
+}
 
 /** Reservas do hotel de quem está logado: todas (mais recentes primeiro) ou uma só, pelo id. */
 export async function buscarReservas(id: number | null = null) {
@@ -36,6 +44,7 @@ export async function buscarReservas(id: number | null = null) {
     select r.id, r.quarto_id, q.numero as quarto, c.nome as cliente, c.telefone, f.nome as atendente,
            r.entrada::text, r.saida::text, r.diaria_centavos, r.forma_pagamento, r.valor_pago_centavos,
            r.checkin_em, r.checkout_em, r.cancelada_em,
+           to_char(r.hora_entrada, 'HH24:MI') as hora_entrada, to_char(r.hora_saida, 'HH24:MI') as hora_saida,
            to_char(r.criado_em at time zone 'America/Sao_Paulo', 'DD/MM/YYYY às HH24:MI') as quando
     from reservas r
     join quartos q on q.id = r.quarto_id

@@ -72,6 +72,7 @@ Regras:
 - O banco impede duas reservas não canceladas no mesmo quarto com datas sobrepostas (`saida` > `entrada`).
 - Os quartos oferecidos na reserva são os sem conflito no período escolhido.
 - O cliente é identificado por nome e telefone (par único), ambos obrigatórios.
+- Horário padrão de entrada e saída por hotel, ajustável por reserva. É informativo: não bloqueia nem cobra atraso.
 - Quarto em limpeza não recebe check-in.
 - Só um hóspede por quarto ao mesmo tempo.
 - As regras são validadas no back-end e no banco; a tela só exibe. O banco também fixa a diária, o pagamento integral e a limpeza no check-out.

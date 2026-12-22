@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import { paraReais } from "@/lib/dinheiro";
 import { listarQuartos } from "@/lib/quartos";
-import { Diaria, NovoQuarto } from "./formularios";
+import { horariosDoHotel } from "@/lib/reservas";
+import { exigirFuncionario } from "@/lib/sessao";
+import { Diaria, Horarios, NovoQuarto } from "./formularios";
 
 export default function Cadastro() {
   return (
@@ -9,10 +11,19 @@ export default function Cadastro() {
       <h1 className="text-3xl font-bold tracking-tight">Cadastro de quartos</h1>
       <NovoQuarto />
       <Suspense fallback={<p>Carregando…</p>}>
+        <Padrao />
+      </Suspense>
+      <Suspense fallback={<p>Carregando…</p>}>
         <Lista />
       </Suspense>
     </>
   );
+}
+
+async function Padrao() {
+  const { hotel_id } = await exigirFuncionario();
+  const h = await horariosDoHotel(hotel_id);
+  return <Horarios entrada={h.entrada} saida={h.saida} />;
 }
 
 async function Lista() {

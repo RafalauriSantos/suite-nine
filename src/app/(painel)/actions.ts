@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { sql } from "@/lib/db";
 import { paraCentavos } from "@/lib/dinheiro";
+import { horaValida } from "@/lib/reserva";
 import { exigirFuncionario } from "@/lib/sessao";
 
 export type Resultado = { erro?: string; ok?: string } | undefined;
@@ -35,6 +36,16 @@ export async function mudarDiaria(_anterior: Resultado, dados: FormData): Promis
   if (!salvos.length) return { erro: "Quarto não encontrado." };
   revalidatePath("/", "layout");
   return { ok: "Valor salvo." };
+}
+
+export async function mudarHorarios(_anterior: Resultado, dados: FormData): Promise<Resultado> {
+  const { hotel_id } = await exigirFuncionario();
+  const entrada = String(dados.get("hora_entrada") ?? "");
+  const saida = String(dados.get("hora_saida") ?? "");
+  if (!horaValida(entrada) || !horaValida(saida)) return { erro: "Informe os dois horários." };
+  await sql`update hoteis set hora_entrada = ${entrada}, hora_saida = ${saida} where id = ${hotel_id}`;
+  revalidatePath("/", "layout");
+  return { ok: "Horários salvos. Valem para as próximas reservas." };
 }
 
 export async function marcarLivre(dados: FormData) {

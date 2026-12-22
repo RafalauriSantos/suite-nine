@@ -28,6 +28,7 @@ async function Conteudo({ params }: Pick<PageProps<"/reservas/[id]">, "params">)
     ["Cliente", r.cliente],
     ["Telefone", r.telefone],
     ["Período", `${curta(r.entrada)} a ${curta(r.saida)} (${noites} ${noites === 1 ? "diária" : "diárias"})`],
+    ["Horários", `Entra a partir de ${r.hora_entrada} · sai até ${r.hora_saida}`],
     ["Total", `R$ ${paraReais(r.diaria_centavos * noites)}`],
     ["Pagamento", r.valor_pago_centavos ? `Pago (${forma}): R$ ${paraReais(r.valor_pago_centavos)}` : "Pendente"],
     ["Atendido por", `${r.atendente} · ${r.quando}`],
