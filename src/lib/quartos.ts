@@ -16,7 +16,7 @@ export type Quarto = {
 
 /** Quartos do hotel de quem está logado. "Ocupado" vem da reserva com check-in e sem check-out. */
 export async function listarQuartos() {
-  const { hotel_id, hotel } = await exigirFuncionario();
+  const { hotel_id, hotel, nome } = await exigirFuncionario();
   const quartos = (await sql`
     select q.id, q.numero, q.diaria_centavos,
            case when r.id is not null then 'Ocupado' when q.em_limpeza then 'Limpeza' else 'Livre' end as situacao,
@@ -26,5 +26,5 @@ export async function listarQuartos() {
     left join clientes c on c.id = r.cliente_id
     where q.hotel_id = ${hotel_id}
     order by q.numero`) as Quarto[];
-  return { hotel, quartos };
+  return { hotel, nome, quartos };
 }

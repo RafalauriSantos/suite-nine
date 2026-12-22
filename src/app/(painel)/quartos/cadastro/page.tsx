@@ -3,12 +3,18 @@ import { paraReais } from "@/lib/dinheiro";
 import { listarQuartos } from "@/lib/quartos";
 import { horariosDoHotel } from "@/lib/reservas";
 import { exigirFuncionario } from "@/lib/sessao";
+import { sair } from "../../../login/actions";
 import { Diaria, Horarios, NovoQuarto } from "./formularios";
 
 export default function Cadastro() {
   return (
     <>
-      <h1 className="text-3xl font-bold tracking-tight">Cadastro de quartos</h1>
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold tracking-tight md:text-3xl">Cadastro de quartos</h1>
+        <form action={sair} className="md:hidden">
+          <button className="min-h-11 cursor-pointer rounded-xl border border-[#a12622] px-4 font-semibold text-[#a12622]">Sair</button>
+        </form>
+      </div>
       <NovoQuarto />
       <Suspense fallback={<p>Carregando…</p>}>
         <Padrao />
