@@ -34,12 +34,23 @@ async function Equipe() {
 
   return (
     <>
-      <p className="max-w-4xl rounded-2xl bg-[#eef5f4] p-4">
+      <div className="flex max-w-4xl flex-col items-start gap-3 rounded-2xl bg-[#eef5f4] p-4">
+      <p>
         Link de acesso para os funcionários:{" "}
         <a href={link} className="break-all font-semibold text-[#0f766e] underline">
           {link}
         </a>
       </p>
+        {/* sem número no endereço: o WhatsApp deixa escolher para quem enviar */}
+        <a
+          href={`https://wa.me/?text=${encodeURIComponent(`Acesso ao sistema do ${hotel}: ${link}`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-12 items-center justify-center rounded-xl bg-[#0f766e] px-5 font-semibold text-white max-md:w-full"
+        >
+          Enviar pelo WhatsApp
+        </a>
+      </div>
       <NovoFuncionario />
       <ul className="max-w-4xl rounded-2xl border border-[#e5ebea] bg-white px-6">
       {equipe.map((f) => (
