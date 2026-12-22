@@ -1,5 +1,6 @@
 "use client";
 
+import { CampoSenha } from "../../campo-senha";
 import { useActionState } from "react";
 import { adicionarFuncionario } from "./actions";
 
@@ -16,7 +17,7 @@ export function NovoFuncionario() {
       </label>
       <label className={rotulo}>
         Senha (mínimo 8)
-        <input name="senha" type="password" required minLength={8} maxLength={200} autoComplete="new-password" className={campo} />
+        <CampoSenha name="senha" required minLength={8} maxLength={200} autoComplete="new-password" className={campo} />
       </label>
       <button disabled={enviando} className="min-h-12 cursor-pointer rounded-xl bg-[#0f766e] px-6 font-semibold text-white disabled:opacity-60">
         Adicionar funcionário

@@ -1,5 +1,6 @@
 "use client";
 
+import { CampoSenha } from "../campo-senha";
 import { useActionState } from "react";
 import { entrar } from "./actions";
 
@@ -19,7 +20,7 @@ export function Formulario({ hotel = "" }: { hotel?: string }) {
       </label>
       <label className="flex flex-col gap-2 font-semibold">
         Senha
-        <input name="senha" type="password" autoComplete="current-password" required maxLength={200} className={campo} />
+        <CampoSenha name="senha" autoComplete="current-password" required maxLength={200} className={campo} />
       </label>
       {erro && (
         <p role="alert" className="text-[#a12622]">

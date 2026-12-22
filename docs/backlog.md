@@ -24,7 +24,7 @@ Atualizado em 21/12/2026. Escopo e regras em `spec.md`.
 
 ## A fazer (MVP)
 - [x] Publicar na Vercel (https://suite-nine-three.vercel.app, região São Paulo)
-- [x] Limitar tentativas de login: 10 por minuto por IP (Vercel Firewall)
+- [x] Limite de 10 envios por minuto por IP no login e no cadastro (Vercel Firewall)
 - [ ] Apagar os dados de teste
 - [x] Cadastrar o Hotel Planalto
 - [ ] Criar o primeiro acesso do Hotel Planalto (funcionários e quartos são cadastrados pela tela, na apresentação)

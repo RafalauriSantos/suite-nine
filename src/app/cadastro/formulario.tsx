@@ -1,5 +1,6 @@
 "use client";
 
+import { CampoSenha } from "../campo-senha";
 import { useState, startTransition, useActionState } from "react";
 import { cadastrarHotel } from "./actions";
 
@@ -31,7 +32,7 @@ export function Formulario() {
       </label>
       <label className={rotulo}>
         Senha (mínimo 8)
-        <input name="senha" type="password" autoComplete="new-password" required minLength={8} maxLength={200} className={campo} />
+        <CampoSenha name="senha" autoComplete="new-password" required minLength={8} maxLength={200} className={campo} />
       </label>
       {erro && (
         <p role="alert" className="text-[#a12622]">
