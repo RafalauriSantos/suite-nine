@@ -6,6 +6,7 @@ Reservas e pagamentos para hotéis. Substitui a anotação em papel da recepçã
 
 ## O que faz
 
+- Cadastro de hotel pela própria tela, já com o primeiro super admin.
 - Login individual dos funcionários, com hotel, nome e senha. Só o super admin (o dono, por exemplo) cadastra e retira acessos.
 - Quartos: cadastro, valor da diária e situação (livre, ocupado, em limpeza).
 - Reservas: criar, editar, cancelar, check-in e check-out.
@@ -26,7 +27,7 @@ Precisa de Node.js 24 ou mais novo e de um banco Postgres.
    ```bash
    npm install
    ```
-2. Crie o usuário `app_suite` no banco, com senha forte, e rode `db/schema.sql` e depois os arquivos `db/002` a `db/005`, em ordem.
+2. Crie o usuário `app_suite` no banco, com senha forte, e rode `db/schema.sql` e depois os arquivos `db/002` a `db/006`, em ordem.
 3. Copie `.env.example` para `.env.local` e preencha:
    - `DATABASE_URL`: conexão do usuário `app_suite`, usada pelo app.
    - `ADMIN_DATABASE_URL`: conexão de administrador, usada só para cadastrar funcionários.
