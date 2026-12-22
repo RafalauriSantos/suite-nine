@@ -24,6 +24,7 @@ Atualizado em 21/12/2026. Escopo e regras em `spec.md`.
 - [x] Botão de mostrar a senha
 - [x] Horários de entrada e saída (padrão do hotel e por reserva)
 - [x] Nova senha para funcionário (super admin)
+- [x] Enviar o link de acesso pelo WhatsApp
 - [x] Versão própria para celular (menu inferior, cartões) e site instalável como app
 
 ## A fazer (MVP)
