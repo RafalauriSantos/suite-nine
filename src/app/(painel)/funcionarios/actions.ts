@@ -2,32 +2,32 @@
 
 import { revalidatePath } from "next/cache";
 import { sql } from "@/lib/db";
+import { chaveDoNome } from "@/lib/nome";
 import { gerarHash } from "@/lib/senha";
-import { exigirFuncionario } from "@/lib/sessao";
+import { exigirSuperAdmin } from "@/lib/sessao";
 
 export type Resultado = { erro?: string; ok?: string } | undefined;
 
 export async function adicionarFuncionario(_anterior: Resultado, dados: FormData): Promise<Resultado> {
-  const { hotel_id } = await exigirFuncionario();
-  const nome = String(dados.get("nome") ?? "").trim();
-  const usuario = String(dados.get("usuario") ?? "").trim().toLowerCase();
+  const { hotel_id } = await exigirSuperAdmin();
+  const nome = String(dados.get("nome") ?? "").trim().replace(/\s+/g, " ");
+  const chave = chaveDoNome(nome);
   const senha = String(dados.get("senha") ?? "");
-  if (!nome || nome.length > 100) return { erro: "Informe o nome do funcionário." };
-  if (!/^[a-z0-9._-]{3,60}$/.test(usuario)) return { erro: "O usuário precisa de 3 letras ou números, sem espaço nem acento." };
+  if (chave.length < 3 || chave.length > 60) return { erro: "O nome precisa ter de 3 a 60 letras." };
   if (senha.length < 8 || senha.length > 200) return { erro: "A senha precisa ter pelo menos 8 caracteres." };
 
   // o hotel vem da sessão, nunca do formulário
   const criados = await sql`
     insert into funcionarios (nome, usuario, senha_hash, hotel_id)
-    values (${nome}, ${usuario}, ${await gerarHash(senha)}, ${hotel_id})
-    on conflict (usuario) do nothing returning id`;
-  if (!criados.length) return { erro: `O usuário "${usuario}" já está em uso. Escolha outro.` };
+    values (${nome}, ${chave}, ${await gerarHash(senha)}, ${hotel_id})
+    on conflict (hotel_id, usuario) do nothing returning id`;
+  if (!criados.length) return { erro: `Já existe alguém com o nome "${nome}". Acrescente um sobrenome.` };
   revalidatePath("/funcionarios");
-  return { ok: `${nome} já pode entrar com o usuário "${usuario}".` };
+  return { ok: `${nome} já pode entrar com esse nome e a senha.` };
 }
 
 export async function mudarAcesso(dados: FormData) {
-  const { hotel_id, id: eu } = await exigirFuncionario();
+  const { hotel_id, id: eu } = await exigirSuperAdmin();
   const id = Number(dados.get("id")) || 0;
   const ativo = dados.get("ativo") === "true";
   // ninguém desliga a si mesmo, para o hotel não ficar sem acesso

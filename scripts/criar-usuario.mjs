@@ -1,13 +1,15 @@
 // Cadastra um funcionário. O hotel é criado se ainda não existir.
-// Uso: npm run criar-usuario -- "Nome do hotel" "Nome do funcionário" usuario
+// Uso: npm run criar-usuario -- "Nome do hotel" "Nome do funcionário" [--super-admin]
 import { createInterface } from "node:readline";
 import { Writable } from "node:stream";
 import { neon } from "@neondatabase/serverless";
+import { chaveDoNome } from "../src/lib/nome.ts";
 import { gerarHash } from "../src/lib/senha.ts";
 
-const [hotel, nome, usuario] = process.argv.slice(2);
-if (!hotel || !nome || !usuario) {
-  console.error('Uso: npm run criar-usuario -- "Nome do hotel" "Nome do funcionário" usuario');
+const superAdmin = process.argv.includes("--super-admin");
+const [hotel, nome] = process.argv.slice(2).filter((a) => a !== "--super-admin");
+if (!hotel || !nome) {
+  console.error('Uso: npm run criar-usuario -- "Nome do hotel" "Nome do funcionário" [--super-admin]');
   process.exit(1);
 }
 
@@ -34,8 +36,8 @@ if (!process.env.ADMIN_DATABASE_URL) {
   process.exit(1);
 }
 const sql = neon(process.env.ADMIN_DATABASE_URL);
-let [registro] = await sql`select id from hoteis where nome = ${hotel}`;
-registro ??= (await sql`insert into hoteis (nome) values (${hotel}) returning id`)[0];
-await sql`insert into funcionarios (nome, usuario, senha_hash, hotel_id)
-          values (${nome}, ${usuario.trim().toLowerCase()}, ${await gerarHash(senha)}, ${registro.id})`;
-console.log(`Usuário ${usuario} criado no hotel ${hotel}.`);
+let [registro] = await sql`select id from hoteis where chave = ${chaveDoNome(hotel)}`;
+registro ??= (await sql`insert into hoteis (nome, chave) values (${hotel}, ${chaveDoNome(hotel)}) returning id`)[0];
+await sql`insert into funcionarios (nome, usuario, senha_hash, hotel_id, super_admin)
+          values (${nome}, ${chaveDoNome(nome)}, ${await gerarHash(senha)}, ${registro.id}, ${superAdmin})`;
+console.log(`${nome} pode entrar no hotel ${hotel}.`);

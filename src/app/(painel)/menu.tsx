@@ -11,9 +11,10 @@ const itens = [
   ["/quartos/cadastro", "Cadastro de quartos", "M4 7h16M4 12h16M4 17h10"],
 ];
 
-export function Menu() {
+export function Menu({ superAdmin }: { superAdmin: boolean }) {
   const atual = usePathname();
-  return itens.map(([href, nome, icone]) => (
+  // esconder é só conforto: quem barra de verdade é o servidor
+  return itens.filter(([href]) => superAdmin || href !== "/funcionarios").map(([href, nome, icone]) => (
     <Link
       key={href}
       href={href}

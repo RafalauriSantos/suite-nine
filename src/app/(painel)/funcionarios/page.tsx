@@ -1,6 +1,7 @@
+import { headers } from "next/headers";
 import { Suspense } from "react";
 import { sql } from "@/lib/db";
-import { exigirFuncionario } from "@/lib/sessao";
+import { exigirSuperAdmin } from "@/lib/sessao";
 import { mudarAcesso } from "./actions";
 import { NovoFuncionario } from "./formulario";
 
@@ -8,29 +9,43 @@ export default function Funcionarios() {
   return (
     <>
       <h1 className="text-3xl font-bold tracking-tight">Funcionários</h1>
-      <NovoFuncionario />
       <Suspense fallback={<p>Carregando…</p>}>
-        <Lista />
+        <Equipe />
       </Suspense>
     </>
   );
 }
 
-async function Lista() {
-  const { hotel_id, id: eu } = await exigirFuncionario();
-  const equipe = (await sql`select id, nome, usuario, ativo from funcionarios where hotel_id = ${hotel_id} order by nome`) as {
+async function origem() {
+  const pedido = await headers();
+  return `${pedido.get("x-forwarded-proto") ?? "http"}://${pedido.get("host")}`;
+}
+
+async function Equipe() {
+  const { hotel_id, hotel, id: eu } = await exigirSuperAdmin();
+  const link = `${await origem()}/login?hotel=${encodeURIComponent(hotel)}`;
+  const equipe = (await sql`select id, nome, ativo, super_admin from funcionarios where hotel_id = ${hotel_id} order by nome`) as {
     id: number;
     nome: string;
-    usuario: string;
     ativo: boolean;
+    super_admin: boolean;
   }[];
 
   return (
-    <ul className="max-w-4xl rounded-2xl border border-[#e5ebea] bg-white px-6">
+    <>
+      <p className="max-w-4xl rounded-2xl bg-[#eef5f4] p-4">
+        Link de acesso para os funcionários:{" "}
+        <a href={link} className="break-all font-semibold text-[#0f766e] underline">
+          {link}
+        </a>
+      </p>
+      <NovoFuncionario />
+      <ul className="max-w-4xl rounded-2xl border border-[#e5ebea] bg-white px-6">
       {equipe.map((f) => (
         <li key={f.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eef5f4] py-4 last:border-0">
           <span>
-            <strong>{f.nome}</strong> · {f.usuario}
+            <strong>{f.nome}</strong>
+            {f.super_admin && " · super admin"}
             {!f.ativo && " · sem acesso"}
           </span>
           {f.id === eu ? (
@@ -47,5 +62,6 @@ async function Lista() {
         </li>
       ))}
     </ul>
+    </>
   );
 }
